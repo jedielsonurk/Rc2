@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Romão Cred | Empresa Simples de Crédito</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-dark: #0d0d0d;
+            --panel-dark: #141414;
+            --border-color: #262626;
+            --text-silver: #e5e5e5;
+            --text-muted: #8c8c8c;
+            --platinum: #cfcfcf;
+            --platinum-accent: #ffffff;
+            --success: #22c55e;
+            --gold-accent: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-silver);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Top Bar Branding baseado na logo original com fonte serifada elegante */
+        header {
+            background-color: var(--bg-dark);
+            padding: 55px 20px 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .brand-container {
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* Foco na letra inspirada na imagem: serif, peso forte, espaçamento elegante */
+        .brand-main {
+            font-family: 'Playfair Display', 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--platinum-accent);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 3px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #fff 30%, #cfcfcf 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .brand-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 10px;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .pitch-text {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 10px 0 25px 0;
+            font-weight: 400;
+        }
+
+        .simulator-card {
+            background: var(--panel-dark);
+            border-radius: 24px;
+            padding: 30px 26px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: all 0.2s;
+        }
+
+        .capital-category {
+            background: rgba(255,255,255,0.03);
+            border-radius: 40px;
+            padding: 6px 16px;
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            color: var(--gold-accent);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        .label-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-silver);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .value-display {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--platinum-accent);
+            font-family: monospace;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border-color);
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--platinum-accent);
+            border: 2px solid var(--bg-dark);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: #ffffff;
+        }
+
+        .results-panel {
+            background: #0a0a0a;
+            border-radius: 20px;
+            padding: 22px 20px;
+            margin-top: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-row:last-of-type {
+            border-bottom: none;
+            padding-top: 15px;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-silver);
+        }
+
+        .result-value.highlight {
+            font-size: 1.7rem;
+            color: var(--platinum-accent);
+            font-weight: 800;
+            font-family: monospace;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, #e0e0e0 0%, #ffffff 100%);
+            color: #0a0a0a;
+            text-align: center;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.25s;
+            border: none;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+
+        .btn-action:hover {
+            background: linear-gradient(90deg, #ffffff 0%, #f5f5f5 100%);
+            transform: scale(1.01);
+            letter-spacing: 1.8px;
+        }
+
+        .contact-bar {
+            margin-top: 24px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        .contact-item a {
+            color: var(--platinum-accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+            color: #ffffff;
+        }
+
+        .payment-notice {
+            margin-top: 20px;
+            background: rgba(34, 197, 94, 0.06);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 40px;
+            padding: 10px 18px;
+            font-size: 0.7rem;
+            color: #86efac;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            .brand-main {
+                font-size: 2rem;
+            }
+            .simulator-card {
+                padding: 20px 18px;
+            }
+            .result-value.highlight {
+                font-size: 1.3rem;
+            }
+            .contact-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <!-- Nome da empresa com fonte inspirada na imagem (serif premium) -->
+            <div class="brand-main">[%] ROMÃO</div>
+            <div class="brand-sub">EMPRESA SIMPLES DE CRÉDITO</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <p class="pitch-text">Crédito estruturado, ágil e focado no fluxo de caixa de lojistas e empresários.<br>Transparência total para impulsionar seu negócio.</p>
+
+        <div class="simulator-card">
+            <!-- Exibição da categoria do capital baseada no valor -->
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <div class="capital-category" id="capitalTypeTag">microcrédito inicial</div>
+                <span style="font-size: 0.7rem; color:#5f5f5f;">🔒 seguro e regulado</span>
+            </div>
+
+            <!-- Input Valor -->
+            <div class="input-group">
+                <div class="label-container">
+                    <label for="amount">Capital Solicitado</label>
+                    <span class="value-display" id="amount-label">R$ 1.000</span>
+                </div>
+                <input type="range" id="amount" min="500" max="35000" step="100" value="1000">
+                <div style="display: flex; justify-content: space-between; font-size:0.6rem; color:#5a5a5a; margin-top: 6px;">
+                    <span>R$ 500</span>
+                    <span>R$ 35.000</span>
+                </div>
+            </div>
+
+            <!-- Input Semanas -->
+            <div class="input-group">
+                <div class="label-container">
+                    <label for="weeks">Prazo de Amortização</label>
+                    <span class="value-display" id="weeks-label">4 semanas</span>
+                </div>
+                <input type="range" id="weeks" min="1" max="16" step="1" value="4">
+                <div style="display: flex; justify-content: space-between; font-size:0.6rem; color:#5a5a5a; margin-top: 4px;">
+                    <span>1 semana</span>
+                    <span>16 semanas</span>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-panel">
+                <div class="result-row">
+                    <span class="result-label">Encargo Semanal</span>
+                    <span class="result-value" id="rate-display">3,0% p/ sem</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Montante Total (capital + juros)</span>
+                    <span class="result-value" id="total-display">R$ 1.120,00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Parcela Fixa Semanal</span>
+                    <span class="result-value highlight" id="installment-display">R$ 280,00</span>
+                </div>
+            </div>
+
+            <!-- Botão de Ação com número atualizado (62)998712582 -->
+            <a href="#" id="whatsapp-link" target="_blank" class="btn-action">
+                📲 Solicitar Proposta Comercial via WhatsApp
+            </a>
+
+            <!-- Contatos diretos: telefone e e-mail conforme solicitado -->
+            <div class="contact-bar">
+                <div class="contact-item">📞 Comercial: <a href="https://wa.me/5562998712582" target="_blank" id="telLink">(62) 99871-2582</a></div>
+                <div class="contact-item">✉️ E-mail: <a href="mailto:romaofinance.esc@gmail.com">romaofinance.esc@gmail.com</a></div>
+            </div>
+
+            <div class="payment-notice">
+                🔐 Amortização integrada via Pix Dinâmico e link de pagamento recorrente. Fluxo 100% digital.
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Romão Cred — Empresa Simples de Crédito. Operações exclusivas nos termos da Lei Complementar nº 167/2019.</p>
+            <p style="margin-top:8px">Crédito consciente: análise personalizada para lojistas e pequenos negócios.</p>
+        </footer>
+    </div>
+
+    <script>
+        const amountInput = document.getElementById('amount');
+        const weeksInput = document.getElementById('weeks');
+        const amountLabel = document.getElementById('amount-label');
+        const weeksLabel = document.getElementById('weeks-label');
+        const capitalTypeTag = document.getElementById('capitalTypeTag');
+        
+        const rateDisplay = document.getElementById('rate-display');
+        const totalDisplay = document.getElementById('total-display');
+        const installmentDisplay = document.getElementById('installment-display');
+        const whatsappLink = document.getElementById('whatsapp-link');
+        
+        // NÚMERO ATUALIZADO CONFORME SOLICITAÇÃO (comercial final)
+        const WHATSAPP_NUMBER = "5562998712582"; // (62)998712582
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Função para definir categoria com base no valor e também ajustar limites máximos de semanas conforme faixa
+        function getCapitalCategory(amount) {
+            if (amount >= 500 && amount <= 3000) return { name: "microcrédito inicial", maxWeeks: 10, minRateCoeff: true };
+            if (amount >= 3001 && amount <= 8000) return { name: "Giro comercial Médio", maxWeeks: 12, minRateCoeff: true };
+            if (amount >= 8001 && amount <= 18000) return { name: "Giro expandido", maxWeeks: 14, minRateCoeff: true };
+            if (amount >= 18001 && amount <= 35000) return { name: "Capital Premium", maxWeeks: 16, minRateCoeff: true };
+            return { name: "microcrédito inicial", maxWeeks: 10, minRateCoeff: true };
+        }
+
+        function getRateAndAdjust(amount, weeks) {
+            let rate = 0;
+            let isShortTerm = weeks <= 5;
+            
+            // Definição de taxas estratégicas mantendo a mesma lógica do modelo anterior porém expandida até 35k
+            if (amount >= 500 && amount <= 3000) {
+                rate = (weeks <= 5) ? 0.030 : 0.042;
+            } 
+            else if (amount >= 3001 && amount <= 8000) {
+                rate = (weeks <= 5) ? 0.028 : 0.038;
+            }
+            else if (amount >= 8001 && amount <= 18000) {
+                rate = (weeks <= 7) ? 0.025 : 0.032;
+            }
+            else if (amount >= 18001 && amount <= 35000) {
+                rate = (weeks <= 8) ? 0.022 : 0.028;
+            }
+            else {
+                rate = 0.035;
+            }
+            
+            // pequeno ajuste para taxas mais competitivas se prazo muito extenso
+            if (weeks > 12 && amount > 15000) rate = Math.min(rate, 0.029);
+            return rate;
+        }
+
+        function updateSimulator() {
+            let amount = parseFloat(amountInput.value);
+            let weeks = parseInt(weeksInput.value);
+            
+            // Valida limites
+            if (isNaN(amount)) amount = 500;
+            if (isNaN(weeks)) weeks = 1;
+            
+            // Buscar categoria e limites máximos de semanas de acordo com o capital
+            const categoryInfo = getCapitalCategory(amount);
+            let maxAllowedWeeks = categoryInfo.maxWeeks;
+            if (amount > 35000) maxAllowedWeeks = 16;
+            if (amount >= 18001) maxAllowedWeeks = 16;
+            if (amount >= 8001 && amount <= 18000) maxAllowedWeeks = 14;
+            if (amount >= 3001 && amount <= 8000) maxAllowedWeeks = 12;
+            if (amount <= 3000) maxAllowedWeeks = 10;
+            
+            // Ajustar valor do weeks se ultrapassar máximo permitido
+            if (weeks > maxAllowedWeeks) {
+                weeks = maxAllowedWeeks;
+                weeksInput.value = weeks;
+            }
+            
+            // Atualizar atributo max do range semanas dinamicamente
+            weeksInput.max = maxAllowedWeeks;
+            
+            // Definir texto da categoria 
+            let categoryName = "";
+            if (amount >= 500 && amount <= 3000) categoryName = "microcrédito inicial";
+            else if (amount >= 3001 && amount <= 8000) categoryName = "Giro comercial Médio";
+            else if (amount >= 8001 && amount <= 18000) categoryName = "Giro expandido";
+            else if (amount >= 18001 && amount <= 35000) categoryName = "Capital Premium";
+            else categoryName = "microcrédito inicial";
+            
+            capitalTypeTag.textContent = categoryName;
+            
+            // calcular taxa
+            let rate = getRateAndAdjust(amount, weeks);
+            
+            // Cálculo total e parcelas: juros simples sobre montante (igual ao modelo original mas com taxa semanal)
+            const totalInterest = rate * weeks;
+            const totalToPay = amount * (1 + totalInterest);
+            const installment = totalToPay / weeks;
+            
+            amountLabel.textContent = formatCurrency(amount);
+            weeksLabel.textContent = `${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
+            rateDisplay.textContent = `${(rate * 100).toFixed(1).replace('.', ',')}% p/ sem`;
+            totalDisplay.textContent = formatCurrency(totalToPay);
+            installmentDisplay.textContent = formatCurrency(installment);
+            
+            // Mensagem comercial completa com dados da proposta + contatos de suporte
+            const msg = `🏦 *ROMÃO CRED - PROPOSTA COMERCIAL* 🏦\n\n` +
+                        `Olá, equipe Romão! Com base no simulador oficial, solicito uma análise de crédito:\n\n` +
+                        `▪ *Categoria:* ${categoryName.toUpperCase()}\n` +
+                        `▪ *Capital solicitado:* ${formatCurrency(amount)}\n` +
+                        `▪ *Prazo de amortização:* ${weeks} semanas\n` +
+                        `▪ *Parcela semanal fixa:* ${formatCurrency(installment)}\n` +
+                        `▪ *Montante total (capital + encargos):* ${formatCurrency(totalToPay)}\n` +
+                        `▪ *Taxa semanal:* ${(rate * 100).toFixed(1)}%\n\n` +
+                        `Gostaria de formalizar a proposta e seguir com os próximos passos. Aguardo contato. 📲\n\n` +
+                        `Meu e-mail para contato: (informar) | Estou disponível para validação.`;
+            
+            whatsappLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            
+            // também atualizar link do telefone manualmente no contact-bar por segurança
+            const telLinkElem = document.getElementById('telLink');
+            if(telLinkElem) telLinkElem.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+        }
+        
+        // eventos + observer para garantir que máximo de semanas não extrapole ao digitar com slider
+        amountInput.addEventListener('input', function() {
+            let currentWeeks = parseInt(weeksInput.value);
+            let newAmount = parseFloat(amountInput.value);
+            const cat = getCapitalCategory(newAmount);
+            let maxW = cat.maxWeeks;
+            if (newAmount >= 18001) maxW = 16;
+            else if (newAmount >= 8001) maxW = 14;
+            else if (newAmount >= 3001) maxW = 12;
+            else maxW = 10;
+            if
